@@ -297,7 +297,16 @@ function calculate(){
   badge.textContent = tierLabel + ' 적용 중';
 
   document.getElementById('result').classList.add('show');
+  requestAnimationFrame(sendHeight);
 }
+
+function sendHeight(){
+  const h = document.documentElement.scrollHeight;
+  window.parent.postMessage({ type: 'resize-iframe', height: h }, '*');
+}
+
+window.addEventListener('load', sendHeight);
+new ResizeObserver(sendHeight).observe(document.body);
 </script>
 </body>
 </html>
